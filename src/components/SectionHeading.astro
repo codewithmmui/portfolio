@@ -1,0 +1,20 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  description?: string;
+}
+
+const { index, title, description } = Astro.props;
+---
+
+<div class="mb-10 max-w-2xl md:mb-14">
+  <p class="mb-3 font-mono text-xs tracking-widest text-accent uppercase">
+    <span class="text-muted">//</span>
+    {index} — {title}
+  </p>
+  <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl md:text-4xl">
+    {title}
+  </h2>
+  {description && <p class="mt-4 text-base leading-relaxed text-muted md:text-lg">{description}</p>}
+</div>

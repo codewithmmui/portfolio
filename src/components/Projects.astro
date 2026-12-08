@@ -1,0 +1,95 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="projects" class="section-pad border-t border-line/70">
+  <div class="shell">
+    <SectionHeading
+      index="03"
+      title="Projects"
+      description="Things I have built to practise, prove and share the way I work. Each one is a small, complete system."
+    />
+
+    <ul class="grid gap-5 md:grid-cols-2">
+      {
+        site.projects.map((project, index) => (
+          <li class="h-full" data-reveal>
+            <article class="group card flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-black/10">
+              <div class="flex items-start justify-between gap-4">
+                <p class="font-mono text-xs text-muted">
+                  <span class="text-accent">0{index + 1}</span> / project
+                </p>
+                {project.featured && (
+                  <span class="rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 font-mono text-[0.65rem] text-accent">
+                    featured
+                  </span>
+                )}
+              </div>
+
+              <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink">
+                <a
+                  href={project.repoUrl}
+                  class="transition-colors group-hover:text-accent"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {project.title}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </h3>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
+
+              <ul class="mt-5 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <li class="rounded border border-line bg-bg-subtle px-2 py-1 font-mono text-[0.7rem] text-muted">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-6 flex items-center gap-4 border-t border-line/70 pt-4">
+                <a
+                  href={project.repoUrl}
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <Icon name="github" class="size-4" />
+                  source
+                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Icon name="external" class="size-3.5" />
+                    live demo
+                  </a>
+                )}
+                <Icon
+                  name="arrow-up-right"
+                  class="ml-auto size-4 text-line-strong transition-colors group-hover:text-accent"
+                />
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 font-mono text-xs text-muted">
+      <span class="text-accent">$</span> ls ~/projects --more
+      <a
+        href={site.socials.find((social) => social.icon === 'github')?.href ?? '#'}
+        class="ml-2 text-info underline decoration-dotted underline-offset-4 hover:text-accent"
+        rel="noopener noreferrer"
+        target="_blank">view all on GitHub</a
+      >
+    </p>
+  </div>
+</section>

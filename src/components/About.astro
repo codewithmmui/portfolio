@@ -1,0 +1,55 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const facts = [
+  { label: 'Role', value: `${site.role} at ${site.company}` },
+  { label: 'Location', value: site.location },
+  { label: 'Education', value: 'MBA, Osmania University (2023)' },
+  { label: 'Focus', value: 'DevOps, cloud & AI-assisted engineering' },
+];
+---
+
+<section id="about" class="section-pad border-t border-line/70">
+  <div class="shell">
+    <SectionHeading
+      index="01"
+      title="About"
+      description="Engineer by trade, automation obsessive by habit."
+    />
+
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div class="space-y-5" data-reveal>
+        {
+          site.about.map((paragraph) => (
+            <p class="text-base leading-relaxed text-muted md:text-[1.05rem]">{paragraph}</p>
+          ))
+        }
+      </div>
+
+      <aside class="lg:pt-1" data-reveal>
+        <div class="card p-6">
+          <p class="mb-5 font-mono text-xs tracking-widest text-muted uppercase">quick facts</p>
+          <dl class="space-y-4">
+            {
+              facts.map((fact) => (
+                <div class="border-b border-line/70 pb-4 last:border-0 last:pb-0">
+                  <dt class="font-mono text-[0.7rem] tracking-wide text-muted uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd class="mt-1 text-sm font-medium text-ink">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="mt-6 flex items-start gap-3 rounded-lg bg-accent-soft p-3">
+            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-accent" />
+            <p class="text-xs leading-relaxed text-ink/90">{site.availability}</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

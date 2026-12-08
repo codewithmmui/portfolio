@@ -1,0 +1,141 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="top" class="relative overflow-hidden">
+  <div class="grid-bg absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,var(--glow),transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="shell grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-28"
+  >
+    <div>
+      <p
+        class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated/70 px-3 py-1.5 font-mono text-[0.7rem] tracking-wide text-muted"
+      >
+        <span class="relative flex size-2" aria-hidden="true">
+          <span
+            class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60"
+          ></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        Available for new opportunities
+      </p>
+
+      <h1
+        class="text-[2rem] font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]"
+      >
+        <span class="block">Mohammed</span>
+        <span class="text-gradient block">Mujahid Ul Islam</span>
+      </h1>
+
+      <p class="mt-5 font-mono text-sm text-muted sm:text-base">
+        <span class="text-accent">$</span>
+        <span class="ml-1">{site.role.toLowerCase()} @ {site.company.toLowerCase()}</span>
+        <span class="mx-1.5 text-line-strong" aria-hidden="true">|</span>
+        {site.location.toLowerCase()}
+      </p>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/90 sm:text-xl">
+        {site.tagline}
+      </p>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">
+        {site.heroLead}
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a
+          href={`${base}#projects`}
+          class="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast transition-transform hover:-translate-y-0.5 hover:brightness-110"
+        >
+          View Projects
+          <Icon
+            name="arrow-right"
+            class="size-4 transition-transform group-hover:translate-x-0.5"
+          />
+        </a>
+        <a
+          href={`${base}#contact`}
+          class="inline-flex items-center gap-2 rounded-md border border-line-strong bg-bg-elevated px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent/60 hover:text-accent"
+        >
+          Contact Me
+        </a>
+      </div>
+
+      <ul class="mt-9 flex items-center gap-2">
+        {
+          site.socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                class="grid size-9 place-items-center rounded-md border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                aria-label={social.label}
+                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+              >
+                <Icon name={social.icon} class="size-4" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure
+      class="relative mx-auto w-full max-w-md lg:max-w-none"
+      aria-label="Terminal window summarising my profile"
+    >
+      <div class="card overflow-hidden shadow-2xl shadow-black/25">
+        <div class="flex items-center gap-2 border-b border-line bg-bg-subtle px-4 py-3">
+          <span class="size-2.5 rounded-full bg-[#ff5f57]/80" aria-hidden="true"></span>
+          <span class="size-2.5 rounded-full bg-[#febc2e]/80" aria-hidden="true"></span>
+          <span class="size-2.5 rounded-full bg-[#28c840]/80" aria-hidden="true"></span>
+          <span class="ml-2 truncate font-mono text-[0.7rem] text-muted"> mujahid@devops: ~ </span>
+          <span class="ml-auto hidden font-mono text-[0.65rem] text-muted sm:block">zsh</span>
+        </div>
+
+        <div class="space-y-4 p-5 font-mono text-[0.78rem] leading-relaxed sm:text-[0.82rem]">
+          <div>
+            <p><span class="text-accent">$</span> <span class="text-ink">whoami</span></p>
+            <p class="mt-1 text-muted">mohammed mujahid ul islam</p>
+          </div>
+          <div>
+            <p><span class="text-accent">$</span> <span class="text-ink">cat role.txt</span></p>
+            <p class="mt-1 text-muted">software engineer @ accenture</p>
+            <p class="text-muted">previously @ concentrix</p>
+          </div>
+          <div>
+            <p>
+              <span class="text-accent">$</span>
+              <span class="ml-1 text-ink">kubectl get focus -o wide</span>
+            </p>
+            <p class="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+              <span class="text-info">devops</span>
+              <span class="text-info">cloud</span>
+              <span class="text-info">ai-tooling</span>
+            </p>
+          </div>
+          <div>
+            <p><span class="text-accent">$</span> <span class="text-ink">uptime</span></p>
+            <p class="mt-1 text-muted">
+              5+ years · hyderabad, india · <span class="text-accent">healthy</span>
+            </p>
+          </div>
+          <p aria-hidden="true">
+            <span class="text-accent">$</span>
+            <span
+              class="ml-1 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-accent align-middle"
+            ></span>
+          </p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
